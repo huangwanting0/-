@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>陪葬選擇器</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+    .box {
+      max-width: 700px;
+      margin: auto;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 12px;
+    }
+    button {
+      margin: 10px;
+      padding: 14px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffc107;
+    }
+    button:hover {
+      background: #ffda44;
+    }
+    .small {
+      font-size: 14px;
+      color: #bbb;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box" id="game">
+  <h1>🚗 陪葬選擇器</h1>
+  <p>
+    你是一位非常有錢的人。<br>
+    你擁有一輛價值 1500 萬的敞篷車。<br><br>
+    你相信「死後仍能享用最重要的東西」。
+  </p>
+  <p><strong>你要怎麼做？</strong></p>
+
+  <button onclick="choose('bury')">埋掉愛車，陪我到死後</button>
+  <button onclick="choose('keep')">留下來，繼續使用</button>
+  <button onclick="choose('donate')">捐出去，讓別人用</button>
+
+  <div class="small">請選擇一個，不用想太久</div>
+</div>
+
+<script>
+  function choose(choice) {
+    const game = document.getElementById("game");
+
+    if (choice === "bury") {
+      game.innerHTML = `
+        <h2>⚰️ 你選擇了陪葬</h2>
+        <p>
+          你相信重要的不是錢，<br>
+          而是「我擁有過什麼」。
+        </p>
+        <p>
+          但多年後，人們挖出了你的車，<br>
+          他們只問了一句：<br><br>
+          <strong>「為什麼？」</strong>
+        </p>
+        <button onclick="restart()">重新選擇</button>
+      `;
+    }
+
+    if (choice === "keep") {
+      game.innerHTML = `
+        <h2>🛣️ 你選擇留下</h2>
+        <p>
+          你決定活在當下。<br>
+          車繼續載著你，去更多地方。
+        </p>
+        <p>
+          你突然發現：<br>
+          <strong>也許「使用」本身，就是珍惜。</strong>
+        </p>
+        <button onclick="restart()">重新選擇</button>
+      `;
+    }
+
+    if (choice === "donate") {
+      game.innerHTML = `
+        <h2>🎁 你選擇捐出</h2>
+        <p>
+          車離開了你，<br>
+          卻進入了別人的人生。
+        </p>
+        <p>
+          死後，人們記得你不是因為車，<br>
+          而是因為你做的選擇。
+        </p>
+        <button onclick="restart()">重新選擇</button>
+      `;
+    }
+  }
+
+  function restart() {
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
